@@ -1,0 +1,83 @@
+
+const app = document.querySelector(".app");
+
+const homeContent = app.innerHTML;
+
+const services = [
+  ["Наращивание S", "1 400 ₽ · 2 часа"],
+  ["Наращивание M", "1 600 ₽ · 2,5 часа"],
+  ["Наращивание L", "1 800 ₽ · 3 часа"],
+  ["Наращивание XL", "2 000 ₽ · 3 часа"],
+  ["Маникюр без покрытия", "700 ₽ · 1 час"],
+  ["Маникюр + однотон", "1 200 ₽ · 2 часа"],
+  ["Наклейки на все ногти", "200 ₽ · 5 минут"],
+  ["Наклейка на 1 ноготь", "25 ₽ · 5 минут"],
+  ["Френч на все ногти", "350 ₽ · 1 час"],
+  ["Френч на 1 ноготь", "50 ₽ · 15 минут"],
+  ["Втирка на все ногти", "350 ₽ · 20 минут"],
+  ["Втирка на 1 ноготь", "50 ₽ · 2 минуты"],
+  ["Рисунок от руки", "200 ₽ · 30 минут"]
+];
+
+function showHome() {
+  app.innerHTML = homeContent;
+  bindHomeButtons();
+}
+
+function showServices() {
+  app.innerHTML = `
+    <header class="header">
+      <div class="logo">AUREL</div>
+      <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+    </header>
+    <div class="divider"></div>
+    <h1 class="welcome">Услуги и цены 🤍</h1>
+    <div class="menu">
+      ${services.map(service => `
+        <div class="menu-button">
+          ${service[0]}
+          <span>${service[1]}</span>
+        </div>
+      `).join("")}
+    </div>
+    <button class="primary-button back-button">← На главную</button>
+  `;
+  app.querySelector(".back-button").onclick = showHome;
+}
+
+function showGallery() {
+  showSimplePage("Галерея работ", "Здесь скоро появятся наши работы 🤍");
+}
+
+function showBookings() {
+  showSimplePage("Мои записи", "Здесь будут отображаться ваши записи 🤍");
+}
+
+function showContacts() {
+  showSimplePage("Контакты", "Нижнекамск, ул. Строителей, д. 19");
+}
+
+function showSimplePage(title, description) {
+  app.innerHTML = `
+    <header class="header">
+      <div class="logo">AUREL</div>
+      <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+    </header>
+    <div class="divider"></div>
+    <h1 class="welcome">${title}</h1>
+    <p class="description">${description}</p>
+    <button class="primary-button back-button">← На главную</button>
+  `;
+  app.querySelector(".back-button").onclick = showHome;
+}
+
+function bindHomeButtons() {
+  const buttons = app.querySelectorAll(".menu-button");
+  buttons[0].onclick = showServices;
+  buttons[1].onclick = showGallery;
+  buttons[2].onclick = showBookings;
+  buttons[3].onclick = showContacts;
+  app.querySelector(".primary-button").onclick = showServices;
+}
+
+bindHomeButtons();
