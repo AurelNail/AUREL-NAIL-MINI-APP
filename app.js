@@ -124,10 +124,7 @@ function showSimplePage(title, description) {
 
 function bindHomeButtons() {
   const buttons = app.querySelectorAll(".menu-button");
-  buttons[0].onclick = () => {
-  alert("Кнопка услуг нажалась");
-  showServices();
-};
+  buttons[0].onclick = showServices;
   buttons[1].onclick = showGallery;
   buttons[2].onclick = showBookings;
   buttons[3].onclick = showContacts;
