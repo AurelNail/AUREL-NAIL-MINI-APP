@@ -106,6 +106,7 @@ function showContacts() {
 }
 
 function showCustomerForm(service, date, time) {
+  alert("Форма клиента открывается");
   app.innerHTML = `
     <header class="header">
       <div class="logo">AUREL</div>
