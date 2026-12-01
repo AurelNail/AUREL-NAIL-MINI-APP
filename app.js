@@ -131,4 +131,5 @@ function bindHomeButtons() {
   app.querySelector(".primary-button").onclick = showServices;
 }
 
+console.log("APP LOADED");
 bindHomeButtons();
