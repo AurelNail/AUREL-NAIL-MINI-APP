@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf7f2">
+  <title>AUREL NAIL STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">AUREL</div>
+      <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+    </header>
+
+    <div class="divider"></div>
+
+    <h1 class="welcome">Красота в каждой детали 🤍</h1>
+    <p class="description">
+      Добро пожаловать в AUREL NAIL STUDIO.
+      Создадим красоту с заботой о вас.
+    </p>
+
+    <button class="primary-button">Записаться на маникюр</button>
+
+    <h2 class="section-title">Наше пространство</h2>
+
+    <div class="menu">
+      <button class="menu-button">
+        ✧ Услуги и цены
+        <span>Выберите свою процедуру</span>
+      </button>
+      <button class="menu-button">
+        ✧ Галерея работ
+        <span>Наши идеи и вдохновение</span>
+      </button>
+      <button class="menu-button">
+        ✧ Мои записи
+        <span>Ваши предстоящие посещения</span>
+      </button>
+      <button class="menu-button">
+        ✧ Контакты
+        <span>Мы будем рады вас видеть</span>
+      </button>
+    </div>
+
+    <footer class="footer">
+      AUREL NAIL STUDIO<br>
+      г. Нижнекамск, ул. Строителей, д. 19<br>
+      С любовью к каждой детали 💗
+    </footer>
+  </main>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+  </script>
+</body>
+</html>
