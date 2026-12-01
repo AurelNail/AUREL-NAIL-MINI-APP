@@ -152,7 +152,7 @@ function showCustomerForm(service, date, time) {
 
     showSimplePage(
       "Заявка подготовлена 🤍",
-      `Имя: ${name}<br>Телефон: ${phone}<br>Услуга: ${service[0]}<br>Дата: ${date}<br>Время: ${time}`
+      `Имя: ${name}<br>Телефон: ${phone}<br>Услуга: ${service[1]}<br>Дата: ${date}<br>Время: ${time}`
     );
   };
 
