@@ -256,35 +256,53 @@ function showCalendar(selectedService) {
   `;
 
   app.querySelectorAll(".date-option").forEach(button => {
-    button.onclick = () => {
-      selectedDate = button.dataset.date;
+  button.onclick = async () => {
+    selectedDate = button.dataset.date;
+    selectedTime = null;
 
-      app.querySelectorAll(".date-option").forEach(item => {
-        item.style.background = "#ffffff";
-        item.style.borderColor = "#eadbd5";
-      });
+    app.querySelectorAll(".date-option").forEach(item => {
+      item.style.background = "#ffffff";
+      item.style.borderColor = "#eadbd5";
+    });
 
-      button.style.background = "#f5e9e5";
-      button.style.borderColor = "#c99596";
+    button.style.background = "#f5e9e5";
+    button.style.borderColor = "#c99596";
 
-      app.querySelector("#date-info").outerHTML = `
-        <div id="date-info" class="description">
-          Выбрана дата: ${button.textContent.trim()}
-          <div style="margin-top:20px">
-            <h3>Выберите время 🤍</h3>
-            <div class="menu" id="time-slots">
-              ${["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"].map(time => `
-                <button class="menu-button time-option" data-time="${time}">
-                  ${time}
-                </button>
-              `).join("")}
-            </div>
-            <button class="primary-button" id="continue-booking" style="margin-top:16px; display:none">
-              Продолжить
-            </button>
-          </div>
-        </div>
-      `;
+    const dateInfo = app.querySelector("#date-info");
+    dateInfo.innerHTML = `
+      Выбрана дата: ${button.textContent.trim()}
+      <div style="margin-top:20px">
+        <h3>Свободное время 🤍</h3>
+        <div class="menu" id="time-slots">Загружаем время...</div>
+        <button class="primary-button" id="continue-booking" style="margin-top:16px; display:none">
+          Продолжить
+        </button>
+      </div>
+    `;
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/available-slots?date=${selectedDate}&serviceId=${selectedService[0]}`
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Не удалось загрузить время");
+      }
+
+      const timeSlots = app.querySelector("#time-slots");
+
+      if (!result.slots || result.slots.length === 0) {
+        timeSlots.textContent = "На эту дату свободного времени нет 🤍";
+        return;
+      }
+
+      timeSlots.innerHTML = result.slots.map(time => `
+        <button class="menu-button time-option" data-time="${time}">
+          ${time}
+        </button>
+      `).join("");
 
       app.querySelectorAll(".time-option").forEach(timeButton => {
         timeButton.onclick = () => {
@@ -300,18 +318,18 @@ function showCalendar(selectedService) {
 
           const continueButton = app.querySelector("#continue-booking");
           continueButton.style.display = "block";
+
           continueButton.onclick = () => {
-  showCustomerForm(
-    selectedService,
-    selectedDate,
-    selectedTime
-  );
-};
+            showCustomerForm(selectedService, selectedDate, selectedTime);
+          };
         };
       });
-    };
-  });
 
+    } catch (error) {
+      app.querySelector("#time-slots").textContent = error.message;
+    }
+  };
+});
   app.querySelector(".back-button").onclick = showServices;
 }
 
