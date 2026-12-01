@@ -119,8 +119,8 @@ function showSimplePage(title, description) {
   app.querySelector(".back-button").onclick = showHome;
 }
 
+
 function showCalendar(selectedService) {
-  
   const today = new Date();
   let selectedDate = null;
   let selectedTime = null;
@@ -129,8 +129,12 @@ function showCalendar(selectedService) {
     const date = new Date(today);
     date.setDate(today.getDate() + i);
 
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
     return {
-      value: date.toISOString().slice(0, 10),
+      value: `${year}-${month}-${day}`,
       label: date.toLocaleDateString("ru-RU", {
         weekday: "short",
         day: "numeric",
@@ -146,7 +150,6 @@ function showCalendar(selectedService) {
     </header>
 
     <div class="divider"></div>
-
     <h1 class="welcome">Выберите дату 🤍</h1>
     <p class="description">${selectedService[0]}</p>
 
@@ -158,9 +161,9 @@ function showCalendar(selectedService) {
       `).join("")}
     </div>
 
-    <p class="description" id="date-info">
+    <div id="date-info" class="description">
       Выберите удобный день
-    </p>
+    </div>
 
     <button class="menu-button back-button">
       ← Назад к процедуре
@@ -168,70 +171,62 @@ function showCalendar(selectedService) {
   `;
 
   app.querySelectorAll(".date-option").forEach(button => {
-    
-button.onclick = () => {
-  selectedDate = button.dataset.date;
+    button.onclick = () => {
+      selectedDate = button.dataset.date;
 
-  app.querySelectorAll(".date-option").forEach(item => {
-    item.style.background = "#ffffff";
-    item.style.borderColor = "#eadbd5";
-  });
-
-  button.style.background = "#f5e9e5";
-  button.style.borderColor = "#c99596";
-
-  app.querySelector("#date-info").outerHTML = `
-    Выбрана дата: ${button.textContent.trim()}
-
-    <div style="margin-top:20px">
-      <h3>Выберите время 🤍</h3>
-      <div class="menu" id="time-slots">
-        ${["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"].map(time => `
-          <button class="menu-button time-option" data-time="${time}">
-            ${time}
-          </button>
-        `).join("")}
-      </div>
-    </div>
-  `;
-
-  app.querySelectorAll(".time-option").forEach(timeButton => {
-    timeButton.onclick = () => {
-      selectedTime = timeButton.dataset.time;
-
-      app.querySelectorAll(".time-option").forEach(item => {
+      app.querySelectorAll(".date-option").forEach(item => {
         item.style.background = "#ffffff";
         item.style.borderColor = "#eadbd5";
       });
 
-      timeButton.style.background = "#f5e9e5";
-      timeButton.style.borderColor = "#c99596";
-      let continueButton = app.querySelector("#continue-booking");
+      button.style.background = "#f5e9e5";
+      button.style.borderColor = "#c99596";
 
-if (!continueButton) {
-  continueButton = document.createElement("button");
-  continueButton.id = "continue-booking";
-  continueButton.className = "primary-button";
-  continueButton.textContent = "Продолжить";
+      app.querySelector("#date-info").outerHTML = `
+        <div id="date-info" class="description">
+          Выбрана дата: ${button.textContent.trim()}
+          <div style="margin-top:20px">
+            <h3>Выберите время 🤍</h3>
+            <div class="menu" id="time-slots">
+              ${["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"].map(time => `
+                <button class="menu-button time-option" data-time="${time}">
+                  ${time}
+                </button>
+              `).join("")}
+            </div>
+            <button class="primary-button" id="continue-booking" style="margin-top:16px; display:none">
+              Продолжить
+            </button>
+          </div>
+        </div>
+      `;
 
-  app.querySelector("#time-slots").after(continueButton);
+      app.querySelectorAll(".time-option").forEach(timeButton => {
+        timeButton.onclick = () => {
+          selectedTime = timeButton.dataset.time;
 
-  continueButton.onclick = () => {
-    showSimplePage(
-      "Проверьте запись 🤍",
-      `${selectedService[0]}<br>Дата: ${selectedDate}<br>Время: ${selectedTime}`
-    );
-  };
-}
+          app.querySelectorAll(".time-option").forEach(item => {
+            item.style.background = "#ffffff";
+            item.style.borderColor = "#eadbd5";
+          });
+
+          timeButton.style.background = "#f5e9e5";
+          timeButton.style.borderColor = "#c99596";
+
+          const continueButton = app.querySelector("#continue-booking");
+          continueButton.style.display = "block";
+          continueButton.onclick = () => {
+            showSimplePage(
+              "Проверьте запись 🤍",
+              `${selectedService[0]}<br>Дата: ${selectedDate}<br>Время: ${selectedTime}`
+            );
+          };
+        };
+      });
     };
   });
-};
 
-  });
-
-  app.querySelector(".back-button").onclick = () => {
-    showServices();
-  };
+  app.querySelector(".back-button").onclick = showServices;
 }
 
 function bindHomeButtons() {
