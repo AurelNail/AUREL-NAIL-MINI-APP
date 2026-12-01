@@ -204,7 +204,7 @@ function showCalendar(selectedService) {
       app.querySelectorAll(".time-option").forEach(timeButton => {
         timeButton.onclick = () => {
           selectedTime = timeButton.dataset.time;
-
+alert("Выбрано время: " + selectedTime);
           app.querySelectorAll(".time-option").forEach(item => {
             item.style.background = "#ffffff";
             item.style.borderColor = "#eadbd5";
