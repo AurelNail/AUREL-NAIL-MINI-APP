@@ -269,11 +269,12 @@ function showCalendar(selectedService) {
           const continueButton = app.querySelector("#continue-booking");
           continueButton.style.display = "block";
           continueButton.onclick = () => {
-            showSimplePage(
-              "Проверьте запись 🤍",
-              `${selectedService[0]}<br>Дата: ${selectedDate}<br>Время: ${selectedTime}`
-            );
-          };
+  showCustomerForm(
+    selectedService,
+    selectedDate,
+    selectedTime
+  );
+};
         };
       });
     };
