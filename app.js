@@ -24,26 +24,74 @@ function showHome() {
   bindHomeButtons();
 }
 
+
 function showServices() {
+  let selectedService = null;
+
   app.innerHTML = `
     <header class="header">
       <div class="logo">AUREL</div>
       <div class="subtitle">N A I L &nbsp; S T U D I O</div>
     </header>
+
     <div class="divider"></div>
-    <h1 class="welcome">Услуги и цены 🤍</h1>
+
+    <h1 class="welcome">Выберите процедуру 🤍</h1>
+    <p class="description">Нажмите на услугу, которая вам нравится</p>
+
     <div class="menu">
-      ${services.map(service => `
-        <div class="menu-button">
-          ${service[0]}
+      ${services.map((service, index) => `
+        <button class="menu-button service-option" data-index="${index}">
+          ✧ ${service[0]}
           <span>${service[1]}</span>
-        </div>
+        </button>
       `).join("")}
     </div>
-    <button class="primary-button back-button">← На главную</button>
+
+    <div id="selected-info" class="description" style="margin-top:24px">
+      Выберите процедуру
+    </div>
+
+    <button class="primary-button" id="continue-booking" disabled>
+      Продолжить запись
+    </button>
+
+    <button class="menu-button back-button" style="margin-top:12px">
+      ← На главную
+    </button>
   `;
+
+  app.querySelectorAll(".service-option").forEach(button => {
+    button.onclick = () => {
+      selectedService = services[Number(button.dataset.index)];
+
+      app.querySelectorAll(".service-option").forEach(item => {
+        item.style.borderColor = "#eadbd5";
+        item.style.background = "#ffffff";
+      });
+
+      button.style.borderColor = "#c99596";
+      button.style.background = "#f5e9e5";
+
+      app.querySelector("#selected-info").textContent =
+        `Вы выбрали: ${selectedService[0]} — ${selectedService[1]}`;
+
+      app.querySelector("#continue-booking").disabled = false;
+    };
+  });
+
+  app.querySelector("#continue-booking").onclick = () => {
+    if (!selectedService) return;
+
+    showSimplePage(
+      "Выбор даты",
+      `Ваша процедура: ${selectedService[0]}. Скоро здесь появится календарь записи 🤍`
+    );
+  };
+
   app.querySelector(".back-button").onclick = showHome;
 }
+
 
 function showGallery() {
   showSimplePage("Галерея работ", "Здесь скоро появятся наши работы 🤍");
