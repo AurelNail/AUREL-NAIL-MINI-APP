@@ -120,7 +120,7 @@ function showSimplePage(title, description) {
 }
 
 function showCalendar(selectedService) {
-  alert("Календарь запустился");
+  
   const today = new Date();
   let selectedDate = null;
 
