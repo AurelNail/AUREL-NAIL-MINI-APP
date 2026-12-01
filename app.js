@@ -105,6 +105,59 @@ function showContacts() {
   showSimplePage("Контакты", "Нижнекамск, ул. Строителей, д. 19");
 }
 
+function showCustomerForm(service, date, time) {
+  app.innerHTML = `
+    <header class="header">
+      <div class="logo">AUREL</div>
+      <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+    </header>
+
+    <div class="divider"></div>
+
+    <h1 class="welcome">Ваши данные 🤍</h1>
+    <p class="description">Заполните данные для записи</p>
+
+    <div class="menu">
+      <input
+        id="client-name"
+        type="text"
+        placeholder="Ваше имя"
+      >
+
+      <input
+        id="client-phone"
+        type="tel"
+        placeholder="Номер телефона"
+      >
+    </div>
+
+    <button class="primary-button" id="send-booking">
+      Отправить заявку
+    </button>
+
+    <button class="menu-button back-button" style="margin-top:12px">
+      ← Назад
+    </button>
+  `;
+
+  app.querySelector("#send-booking").onclick = () => {
+    const name = app.querySelector("#client-name").value.trim();
+    const phone = app.querySelector("#client-phone").value.trim();
+
+    if (!name || !phone) {
+      alert("Заполните имя и телефон");
+      return;
+    }
+
+    showSimplePage(
+      "Заявка подготовлена 🤍",
+      `Имя: ${name}<br>Телефон: ${phone}<br>Услуга: ${service[0]}<br>Дата: ${date}<br>Время: ${time}`
+    );
+  };
+
+  app.querySelector(".back-button").onclick = showServices;
+}
+
 function showSimplePage(title, description) {
   app.innerHTML = `
     <header class="header">
