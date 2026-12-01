@@ -1,22 +1,22 @@
 
 const app = document.querySelector(".app");
-
+const API_URL = "https://aurelnailbot-production.up.railway.app";
 const homeContent = app.innerHTML;
 
 const services = [
-  ["Наращивание S", "1 400 ₽ · 2 часа"],
-  ["Наращивание M", "1 600 ₽ · 2,5 часа"],
-  ["Наращивание L", "1 800 ₽ · 3 часа"],
-  ["Наращивание XL", "2 000 ₽ · 3 часа"],
-  ["Маникюр без покрытия", "700 ₽ · 1 час"],
-  ["Маникюр + однотон", "1 200 ₽ · 2 часа"],
-  ["Наклейки на все ногти", "200 ₽ · 5 минут"],
-  ["Наклейка на 1 ноготь", "25 ₽ · 5 минут"],
-  ["Френч на все ногти", "350 ₽ · 1 час"],
-  ["Френч на 1 ноготь", "50 ₽ · 15 минут"],
-  ["Втирка на все ногти", "350 ₽ · 20 минут"],
-  ["Втирка на 1 ноготь", "50 ₽ · 2 минуты"],
-  ["Рисунок от руки", "200 ₽ · 30 минут"]
+  ["s", "Наращивание S", "1 400 ₽ · 2 часа"],
+  ["m", "Наращивание M", "1 600 ₽ · 2,5 часа"],
+  ["l", "Наращивание L", "1 800 ₽ · 3 часа"],
+  ["xl", "Наращивание XL", "2 000 ₽ · 3 часа"],
+  ["manicure", "Маникюр без покрытия", "700 ₽ · 1 час"],
+  ["color", "Маникюр + однотон", "1 200 ₽ · 2 часа"],
+  ["stickers_all", "Наклейки на все ногти", "200 ₽ · 5 минут"],
+  ["stickers_one", "Наклейка на 1 ноготь", "25 ₽ · 5 минут"],
+  ["french_all", "Френч на все ногти", "350 ₽ · 1 час"],
+  ["french_one", "Френч на 1 ноготь", "50 ₽ · 15 минут"],
+  ["rub_all", "Втирка на все ногти", "350 ₽ · 20 минут"],
+  ["rub_one", "Втирка на 1 ноготь", "50 ₽ · 2 минуты"],
+  ["drawing", "Рисунок от руки", "200 ₽ · 30 минут"]
 ];
 
 function showHome() {
@@ -42,9 +42,9 @@ function showServices() {
 
     <div class="menu">
       ${services.map((service, index) => `
-        <button class="menu-button service-option" data-index="${index}">
-          ✧ ${service[0]}
-          <span>${service[1]}</span>
+        <button class="menu-button service-option" data-index="${
+        ✧ ${service[1]}
+        <span>${service[2]}</span>
         </button>
       `).join("")}
     </div>
@@ -66,7 +66,7 @@ function showServices() {
 
         <div class="divider"></div>
 
-        <h1 class="welcome">${selectedService[0]} 🤍</h1>
+        <h1 class="welcome">${selectedService[1]} 🤍</h1>
 
         <p class="description">
           Стоимость и длительность: ${selectedService[1]}
@@ -205,7 +205,7 @@ function showCalendar(selectedService) {
 
     <div class="divider"></div>
     <h1 class="welcome">Выберите дату 🤍</h1>
-    <p class="description">${selectedService[0]}</p>
+   <p class="description">${selectedService[1]}</p>
 
     <div class="menu">
       ${dates.map(date => `
