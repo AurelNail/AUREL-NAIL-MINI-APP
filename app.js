@@ -141,20 +141,51 @@ function showCustomerForm(service, date, time) {
     </button>
   `;
 
-  app.querySelector("#send-booking").onclick = () => {
-    const name = app.querySelector("#client-name").value.trim();
-    const phone = app.querySelector("#client-phone").value.trim();
+  app.querySelector("#send-booking").onclick = async () => {
+  const name = app.querySelector("#client-name").value.trim();
+  const phone = app.querySelector("#client-phone").value.trim();
+  const button = app.querySelector("#send-booking");
 
-    if (!name || !phone) {
-      alert("Заполните имя и телефон");
-      return;
+  if (!name || !phone) {
+    alert("Заполните имя и телефон");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Отправляем заявку...";
+
+  try {
+    const response = await fetch(`${API_URL}/api/web-booking`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        serviceId: service[0],
+        date: date,
+        time: time,
+        name: name,
+        phone: phone
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Не удалось отправить заявку");
     }
 
     showSimplePage(
-      "Заявка подготовлена 🤍",
-      `Имя: ${name}<br>Телефон: ${phone}<br>Услуга: ${service[1]}<br>Дата: ${date}<br>Время: ${time}`
+      "Заявка отправлена 🤍",
+      `Имя: ${name}<br>Телефон: ${phone}<br>Услуга: ${service[1]}<br>Дата: ${date}<br>Время: ${time}<br><br>Ожидайте подтверждения мастера 💗`
     );
-  };
+
+  } catch (error) {
+    alert(error.message);
+    button.disabled = false;
+    button.textContent = "Отправить заявку";
+  }
+};
 
   app.querySelector(".back-button").onclick = showServices;
 }
