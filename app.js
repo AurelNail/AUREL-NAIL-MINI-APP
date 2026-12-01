@@ -26,6 +26,7 @@ function showHome() {
 
 
 function showServices() {
+  alert("Новая версия showServices работает");
   let selectedService = null;
 
   app.innerHTML = `
