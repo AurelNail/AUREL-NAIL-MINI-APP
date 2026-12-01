@@ -40,14 +40,14 @@ function showServices() {
     <h1 class="welcome">Услуги и цены 🤍</h1>
     <p class="description">Выберите процедуру</p>
 
-    <div class="menu">
-      ${services.map((service, index) => `
-        <button class="menu-button service-option" data-index="${
-        ✧ ${service[1]}
-        <span>${service[2]}</span>
-        </button>
-      `).join("")}
-    </div>
+  <div class="menu">
+  ${services.map((service, index) => `
+    <button class="menu-button service-option" data-index="${index}">
+      ✧ ${service[1]}
+      <span>${service[2]}</span>
+    </button>
+  `).join("")}
+</div>
 
     <button class="menu-button back-button" style="margin-top:12px">
       ← На главную
@@ -69,7 +69,7 @@ function showServices() {
         <h1 class="welcome">${selectedService[1]} 🤍</h1>
 
         <p class="description">
-          Стоимость и длительность: ${selectedService[1]}
+          Стоимость и длительность: ${selectedService[2]}
         </p>
 
         <button class="primary-button choose-service">
