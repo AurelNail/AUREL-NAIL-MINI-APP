@@ -206,6 +206,23 @@ button.onclick = () => {
 
       timeButton.style.background = "#f5e9e5";
       timeButton.style.borderColor = "#c99596";
+      let continueButton = app.querySelector("#continue-booking");
+
+if (!continueButton) {
+  continueButton = document.createElement("button");
+  continueButton.id = "continue-booking";
+  continueButton.className = "primary-button";
+  continueButton.textContent = "Продолжить";
+
+  app.querySelector("#time-slots").after(continueButton);
+
+  continueButton.onclick = () => {
+    showSimplePage(
+      "Проверьте запись 🤍",
+      `${selectedService[0]}<br>Дата: ${selectedDate}<br>Время: ${selectedTime}`
+    );
+  };
+}
     };
   });
 };
