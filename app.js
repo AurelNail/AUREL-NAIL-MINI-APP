@@ -180,7 +180,7 @@ button.onclick = () => {
   button.style.background = "#f5e9e5";
   button.style.borderColor = "#c99596";
 
-  app.querySelector("#date-info").innerHTML = `
+  app.querySelector("#date-info").outerHTML = `
     Выбрана дата: ${button.textContent.trim()}
 
     <div style="margin-top:20px">
