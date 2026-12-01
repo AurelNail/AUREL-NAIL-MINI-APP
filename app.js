@@ -129,6 +129,7 @@ function showGallery() {
   showSimplePage("Галерея работ", "Здесь скоро появятся наши работы 🤍");
 }
 
+
 function showBookings() {
   showSimplePage("Мои записи", "Здесь будут отображаться ваши записи 🤍");
 }
