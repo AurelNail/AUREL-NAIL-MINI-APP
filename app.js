@@ -123,6 +123,7 @@ function showCalendar(selectedService) {
   
   const today = new Date();
   let selectedDate = null;
+  let selectedTime = null;
 
   const dates = Array.from({ length: 14 }, (_, i) => {
     const date = new Date(today);
@@ -167,20 +168,48 @@ function showCalendar(selectedService) {
   `;
 
   app.querySelectorAll(".date-option").forEach(button => {
-    button.onclick = () => {
-      selectedDate = button.dataset.date;
+    
+button.onclick = () => {
+  selectedDate = button.dataset.date;
 
-      app.querySelectorAll(".date-option").forEach(item => {
+  app.querySelectorAll(".date-option").forEach(item => {
+    item.style.background = "#ffffff";
+    item.style.borderColor = "#eadbd5";
+  });
+
+  button.style.background = "#f5e9e5";
+  button.style.borderColor = "#c99596";
+
+  app.querySelector("#date-info").innerHTML = `
+    Выбрана дата: ${button.textContent.trim()}
+
+    <div style="margin-top:20px">
+      <h3>Выберите время 🤍</h3>
+      <div class="menu" id="time-slots">
+        ${["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"].map(time => `
+          <button class="menu-button time-option" data-time="${time}">
+            ${time}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  app.querySelectorAll(".time-option").forEach(timeButton => {
+    timeButton.onclick = () => {
+      selectedTime = timeButton.dataset.time;
+
+      app.querySelectorAll(".time-option").forEach(item => {
         item.style.background = "#ffffff";
         item.style.borderColor = "#eadbd5";
       });
 
-      button.style.background = "#f5e9e5";
-      button.style.borderColor = "#c99596";
-
-      app.querySelector("#date-info").textContent =
-        `Вы выбрали: ${button.textContent.trim()}`;
+      timeButton.style.background = "#f5e9e5";
+      timeButton.style.borderColor = "#c99596";
     };
+  });
+};
+
   });
 
   app.querySelector(".back-button").onclick = () => {
