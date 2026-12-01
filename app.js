@@ -74,12 +74,43 @@ function showServices() {
       button.style.borderColor = "#c99596";
       button.style.background = "#f5e9e5";
 
-      app.querySelector("#selected-info").textContent =
-        `Вы выбрали: ${selectedService[0]} — ${selectedService[1]}`;
+     app.querySelectorAll(".service-option").forEach(button => {
+  button.onclick = () => {
+    selectedService = services[Number(button.dataset.index)];
 
-      app.querySelector("#continue-booking").disabled = false;
+    app.innerHTML = `
+      <header class="header">
+        <div class="logo">AUREL</div>
+        <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+      </header>
+
+      <div class="divider"></div>
+
+      <h1 class="welcome">${selectedService[0]} 🤍</h1>
+
+      <p class="description">
+        Стоимость: ${selectedService[1]}
+      </p>
+
+      <button class="primary-button choose-service">
+        Выбрать эту процедуру
+      </button>
+
+      <button class="menu-button back-button" style="margin-top:12px">
+        ← К списку процедур
+      </button>
+    `;
+
+    app.querySelector(".choose-service").onclick = () => {
+      showSimplePage(
+        "Выбор даты",
+        `Ваша процедура: ${selectedService[0]} 🤍`
+      );
     };
-  });
+
+    app.querySelector(".back-button").onclick = showServices;
+  };
+});
 
   app.querySelector("#continue-booking").onclick = () => {
     if (!selectedService) return;
