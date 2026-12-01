@@ -82,11 +82,8 @@ function showServices() {
       `;
 
       app.querySelector(".choose-service").onclick = () => {
-        showSimplePage(
-          "Выбор даты",
-          `Ваша процедура: ${selectedService[0]} 🤍`
-        );
-      };
+  showCalendar(selectedService);
+};
 
       app.querySelector(".back-button").onclick = showServices;
     };
@@ -120,6 +117,74 @@ function showSimplePage(title, description) {
     <button class="primary-button back-button">← На главную</button>
   `;
   app.querySelector(".back-button").onclick = showHome;
+}
+
+function showCalendar(selectedService) {
+  const today = new Date();
+  let selectedDate = null;
+
+  const dates = Array.from({ length: 14 }, (_, i) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() + i);
+
+    return {
+      value: date.toISOString().slice(0, 10),
+      label: date.toLocaleDateString("ru-RU", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      })
+    };
+  });
+
+  app.innerHTML = `
+    <header class="header">
+      <div class="logo">AUREL</div>
+      <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+    </header>
+
+    <div class="divider"></div>
+
+    <h1 class="welcome">Выберите дату 🤍</h1>
+    <p class="description">${selectedService[0]}</p>
+
+    <div class="menu">
+      ${dates.map(date => `
+        <button class="menu-button date-option" data-date="${date.value}">
+          ✧ ${date.label}
+        </button>
+      `).join("")}
+    </div>
+
+    <p class="description" id="date-info">
+      Выберите удобный день
+    </p>
+
+    <button class="menu-button back-button">
+      ← Назад к процедуре
+    </button>
+  `;
+
+  app.querySelectorAll(".date-option").forEach(button => {
+    button.onclick = () => {
+      selectedDate = button.dataset.date;
+
+      app.querySelectorAll(".date-option").forEach(item => {
+        item.style.background = "#ffffff";
+        item.style.borderColor = "#eadbd5";
+      });
+
+      button.style.background = "#f5e9e5";
+      button.style.borderColor = "#c99596";
+
+      app.querySelector("#date-info").textContent =
+        `Вы выбрали: ${button.textContent.trim()}`;
+    };
+  });
+
+  app.querySelector(".back-button").onclick = () => {
+    showServices();
+  };
 }
 
 function bindHomeButtons() {
