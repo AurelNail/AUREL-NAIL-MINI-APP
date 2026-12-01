@@ -25,8 +25,8 @@ function showHome() {
 }
 
 
+
 function showServices() {
-  alert("Новая версия showServices работает");
   let selectedService = null;
 
   app.innerHTML = `
@@ -37,8 +37,8 @@ function showServices() {
 
     <div class="divider"></div>
 
-    <h1 class="welcome">Выберите процедуру 🤍</h1>
-    <p class="description">Нажмите на услугу, которая вам нравится</p>
+    <h1 class="welcome">Услуги и цены 🤍</h1>
+    <p class="description">Выберите процедуру</p>
 
     <div class="menu">
       ${services.map((service, index) => `
@@ -49,14 +49,6 @@ function showServices() {
       `).join("")}
     </div>
 
-    <div id="selected-info" class="description" style="margin-top:24px">
-      Выберите процедуру
-    </div>
-
-    <button class="primary-button" id="continue-booking" disabled>
-      Продолжить запись
-    </button>
-
     <button class="menu-button back-button" style="margin-top:12px">
       ← На главную
     </button>
@@ -66,64 +58,42 @@ function showServices() {
     button.onclick = () => {
       selectedService = services[Number(button.dataset.index)];
 
-      app.querySelectorAll(".service-option").forEach(item => {
-        item.style.borderColor = "#eadbd5";
-        item.style.background = "#ffffff";
-      });
+      app.innerHTML = `
+        <header class="header">
+          <div class="logo">AUREL</div>
+          <div class="subtitle">N A I L &nbsp; S T U D I O</div>
+        </header>
 
-      button.style.borderColor = "#c99596";
-      button.style.background = "#f5e9e5";
+        <div class="divider"></div>
 
-     app.querySelectorAll(".service-option").forEach(button => {
-  button.onclick = () => {
-    selectedService = services[Number(button.dataset.index)];
+        <h1 class="welcome">${selectedService[0]} 🤍</h1>
 
-    app.innerHTML = `
-      <header class="header">
-        <div class="logo">AUREL</div>
-        <div class="subtitle">N A I L &nbsp; S T U D I O</div>
-      </header>
+        <p class="description">
+          Стоимость и длительность: ${selectedService[1]}
+        </p>
 
-      <div class="divider"></div>
+        <button class="primary-button choose-service">
+          Выбрать эту процедуру
+        </button>
 
-      <h1 class="welcome">${selectedService[0]} 🤍</h1>
+        <button class="menu-button back-button" style="margin-top:12px">
+          ← К списку процедур
+        </button>
+      `;
 
-      <p class="description">
-        Стоимость: ${selectedService[1]}
-      </p>
+      app.querySelector(".choose-service").onclick = () => {
+        showSimplePage(
+          "Выбор даты",
+          `Ваша процедура: ${selectedService[0]} 🤍`
+        );
+      };
 
-      <button class="primary-button choose-service">
-        Выбрать эту процедуру
-      </button>
-
-      <button class="menu-button back-button" style="margin-top:12px">
-        ← К списку процедур
-      </button>
-    `;
-
-    app.querySelector(".choose-service").onclick = () => {
-      showSimplePage(
-        "Выбор даты",
-        `Ваша процедура: ${selectedService[0]} 🤍`
-      );
+      app.querySelector(".back-button").onclick = showServices;
     };
-
-    app.querySelector(".back-button").onclick = showServices;
-  };
-});
-
-  app.querySelector("#continue-booking").onclick = () => {
-    if (!selectedService) return;
-
-    showSimplePage(
-      "Выбор даты",
-      `Ваша процедура: ${selectedService[0]}. Скоро здесь появится календарь записи 🤍`
-    );
-  };
+  });
 
   app.querySelector(".back-button").onclick = showHome;
 }
-
 
 function showGallery() {
   showSimplePage("Галерея работ", "Здесь скоро появятся наши работы 🤍");
